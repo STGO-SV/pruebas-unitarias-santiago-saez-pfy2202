@@ -1,5 +1,5 @@
 {
-  "name": "viajes-santiago-saez-pfy2202",
+  "name": "pruebas-unitarias-santiago-saez-pfy2202",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -10,11 +10,14 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test",
+    "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "msw:init": "node -e \"require('node:fs').mkdirSync('public', { recursive: true })\" && msw init public --save"
+    "msw:init": "node -e \"require('node:fs').mkdirSync('public', { recursive: true })\" && msw init public --save",
+    "test:legacy": "node --test tests/*.test.js",
+    "test:coverage": "npm test -- --coverage",
+    "test:all": "npm run test:legacy && npm test"
   },
   "dependencies": {
     "@apollo/client": "4.2.8",
@@ -25,13 +28,22 @@
     "rxjs": "7.8.2"
   },
   "devDependencies": {
+    "@babel/core": "^7.29.16",
+    "@babel/preset-react": "^7.29.7",
     "@eslint/js": "10.0.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
     "@vitejs/plugin-react": "6.1.2",
+    "babel-jest": "30.5.2",
     "eslint": "10.13.0",
     "eslint-config-prettier": "10.1.8",
     "eslint-plugin-react-hooks": "7.1.1",
     "eslint-plugin-react-refresh": "0.5.7",
     "globals": "17.13.0",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
     "msw": "^3.0.5",
     "prettier": "3.9.10",
     "vite": "8.3.5"

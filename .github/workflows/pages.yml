@@ -24,7 +24,8 @@ jobs:
           cache: npm
       - uses: actions/configure-pages@v5
       - run: npm ci
-      - run: npm test
+      - run: npm run test:legacy
+      - run: npm run test:coverage
       - run: npm run lint
       - run: npm run format:check
       - run: npm run build

@@ -20,5 +20,12 @@ export default defineConfig([
     files: ['tests/**/*.js', '*.config.js'],
     languageOptions: { globals: globals.node },
   },
+  {
+    files: ['tests/jest/**/*.{js,jsx}'],
+    languageOptions: {
+      globals: { ...globals.browser, ...globals.jest },
+      parserOptions: { ecmaFeatures: { jsx: true } },
+    },
+  },
   prettier,
 ])
